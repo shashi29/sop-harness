@@ -1,0 +1,33 @@
+name = "coverage_check"
+purpose = "Check a clinical note against the criteria of a coverage policy."
+
+[[steps]]
+id = "read_policy"
+instruction = "Read the policy and list the id of every criterion in it."
+tools = ["read_policy"]
+must_call = ["read_policy"]
+checks = ["all_criteria_listed"]
+outputs = { criteria_ids = "array" }
+
+[[steps]]
+id = "assess"
+instruction = """
+Read the clinical note. For each criterion give an object with: id, status
+("Met", "Not Met" or "Uncertain") and quote. For Met and Not Met, quote must be
+copied exactly from the note. If the note does not settle a criterion, use
+"Uncertain" with an empty quote.
+"""
+tools = ["read_note", "read_policy"]
+must_call = ["read_note"]
+checks = ["assessments_complete", "quotes_in_note"]
+outputs = { assessments = "array" }
+
+[[steps]]
+id = "recommend"
+instruction = """
+Recommend "approve" only if every criterion is Met. Otherwise recommend
+"pend_for_review" and say what is missing. Never recommend denial.
+"""
+checks = ["recommendation_follows_assessments"]
+approval = true
+outputs = { recommendation = "string", reason = "string" }

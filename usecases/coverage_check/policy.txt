@@ -1,0 +1,6 @@
+INVENTED DEMO POLICY - not a real coverage rule.
+Home sleep apnea device
+
+C1: A sleep study shows an apnea-hypopnea index of 15 or more.
+C2: A treating clinician has evaluated the patient face to face.
+C3: The patient has been taught how to use the device.

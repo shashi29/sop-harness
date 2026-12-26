@@ -1,0 +1,16 @@
+[
+  [["read_policy", {}]],
+  [["submit_step", {"criteria_ids": ["C1", "C2", "C3"]}]],
+  [["read_note", {}]],
+  [["submit_step", {"assessments": [
+    {"id": "C1", "status": "Met", "quote": "apnea-hypopnea index 22 events per hour"},
+    {"id": "C2", "status": "Met", "quote": "Seen in clinic today"},
+    {"id": "C3", "status": "Met", "quote": "Patient was taught to use the device"}
+  ]}]],
+  [["submit_step", {"assessments": [
+    {"id": "C1", "status": "Met", "quote": "apnea-hypopnea index 22 events per hour"},
+    {"id": "C2", "status": "Met", "quote": "Seen in clinic today"},
+    {"id": "C3", "status": "Uncertain", "quote": ""}
+  ]}]],
+  [["submit_step", {"recommendation": "pend_for_review", "reason": "The note does not show device teaching."}]]
+]
