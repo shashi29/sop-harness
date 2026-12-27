@@ -52,7 +52,13 @@ python -m usecases.bariatric.evaluate
 
 Answers are saved in `runs/eval/` and are not run again. Delete that folder
 after changing the SOP, the policy or the labels. The approval step is accepted
-automatically during evaluation. No results have been measured yet.
+automatically during evaluation. Results are not published yet.
+
+For an OpenAI model, `pip install openai`, put `OPENAI_API_KEY` in `.env` and run:
+
+```
+python -m usecases.bariatric.evaluate --model gpt-6-luna
+```
 
 ## A use case is a folder
 

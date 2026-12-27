@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from .harness import Harness
-from .models import ClaudeModel, ScriptedModel
+from .models import ClaudeModel, OpenAIModel, ScriptedModel
 from .sop import load_sop
 
 
@@ -29,7 +29,7 @@ def ask(kind, name, payload):
 def main():
     parser = argparse.ArgumentParser(prog="sop_harness")
     parser.add_argument("usecase", type=Path)
-    parser.add_argument("--model", default="scripted", choices=["scripted", "claude"])
+    parser.add_argument("--model", default="scripted", choices=["scripted", "claude", "openai"])
     parser.add_argument("--trace", type=Path, default=Path("runs/trace.jsonl"))
     args = parser.parse_args()
 
@@ -37,7 +37,10 @@ def main():
         return json.loads((args.usecase / name).read_text(encoding="utf-8"))
 
     usecase = load_usecase(args.usecase)
-    model = ClaudeModel() if args.model == "claude" else ScriptedModel(read("script.json"))
+    if args.model == "scripted":
+        model = ScriptedModel(read("script.json"))
+    else:
+        model = ClaudeModel() if args.model == "claude" else OpenAIModel()
     harness = Harness(
         load_sop(args.usecase / "sop.toml"), usecase.TOOLS, model,
         checks=usecase.CHECKS, approver=ask, trace_path=args.trace,

@@ -2,6 +2,7 @@
 
     python -m usecases.bariatric.evaluate --limit 2    # try two cases first
     python -m usecases.bariatric.evaluate              # all cases, both methods
+    python -m usecases.bariatric.evaluate --model gpt-6-luna   # an OpenAI model
 
 Both methods get the same model, notes, policy and instructions. Results are
 saved per case under runs/eval/, and saved cases are not run again.
@@ -13,7 +14,7 @@ import json
 from pathlib import Path
 
 from sop_harness.harness import Harness
-from sop_harness.models import ClaudeModel
+from sop_harness.models import ClaudeModel, OpenAIModel
 from sop_harness.sop import load_sop
 from usecases.bariatric.usecase import CHECKS, HERE, TOOLS, read_note
 from usecases.bariatric.variants import VARIANTS, expected
@@ -21,7 +22,8 @@ from usecases.criteria_common import STATUSES, criteria_ids
 
 METHODS = ("harness", "prompt")
 # US dollars per million tokens (input, output), checked December 2026.
-PRICES = {"claude-opus-5-6": (4, 20), "claude-sonnet-5-6": (2, 10), "claude-haiku-5-5": (0.1, 0.5)}
+PRICES = {"claude-opus-5-6": (4, 20), "claude-sonnet-5-6": (2, 10), "claude-haiku-5-5": (0.1, 0.5),
+          "gpt-6-luna": (0.1, 0.5)}
 
 SUBMIT_ANSWER = {
     "name": "submit_answer",
@@ -79,7 +81,8 @@ def run_harness(model, inputs):
     if result.status == "completed":
         answer = {"assessments": result.outputs["assess"]["assessments"],
                   "recommendation": result.outputs["recommend"]["recommendation"]}
-    blocked = sum(e["event"] in ("submit_rejected", "tool_blocked") for e in result.trace)
+    blocked = [e.get("errors") or [f"tool not allowed: {e['tool']}"] for e in result.trace
+               if e["event"] in ("submit_rejected", "tool_blocked")]
     return answer, result.reason, blocked
 
 
@@ -99,10 +102,10 @@ def run_prompt(model, inputs):
         reply = model.complete(system=system, tools=[SUBMIT_ANSWER], messages=messages)
         for call in reply.calls:
             if call.name == "submit_answer":
-                return call.arguments, "", 0
+                return call.arguments, "", []
         messages += [{"role": "assistant", "content": reply.content},
                      {"role": "user", "content": "Call submit_answer."}]
-    return None, "no answer submitted", 0
+    return None, "no answer submitted", []
 
 
 def run_case(model, method, case):
@@ -111,8 +114,8 @@ def run_case(model, method, case):
         run = run_harness if method == "harness" else run_prompt
         answer, reason, blocked = run(recorder, case["inputs"])
     except RuntimeError as error:  # refused or cut off; other errors stop the run
-        answer, reason, blocked = None, str(error), 0
-    return {"id": case["id"], "answer": answer, "reason": reason, "blocked": blocked,
+        answer, reason, blocked = None, str(error), []
+    return {"id": case["id"], "answer": answer, "reason": reason, "blocked": len(blocked), "block_reasons": blocked,
             "usage": recorder.usage, "served": sorted(recorder.served)}
 
 
@@ -230,7 +233,8 @@ def main():
         mixed += [c for c in selected if c not in mixed]
         selected = mixed[: args.limit]
 
-    model = ClaudeModel(args.model, effort=args.effort)
+    adapter = ClaudeModel if args.model.startswith("claude") else OpenAIModel
+    model = adapter(args.model, effort=args.effort)
     methods = [args.method] if args.method else list(METHODS)
     scores = evaluate(model, methods, selected, args.out, f"{args.model}-{args.effort}")
 

@@ -1,6 +1,9 @@
 """Model adapters. Each returns a Reply from `complete(system, tools, messages)`."""
 
+import json
+import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -40,6 +43,77 @@ class ScriptedModel:
             self._count += 1
             calls.append(Call(f"call_{self._count}", name, arguments))
         return Reply(content=[{"type": "text", "text": "(scripted)"}], calls=calls)
+
+
+def load_env(path=".env", prefix="OPENAI_"):
+    """Read only the `prefix` settings from a .env file. Set variables win."""
+    path = Path(path)
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        key, found, value = line.strip().partition("=")
+        if found and key.startswith(prefix):
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+class OpenAIModel:
+    """OpenAI through the Responses API: `pip install openai`.
+
+    Translates the harness's message history. Temperature is not sent, because
+    reasoning models reject it.
+    """
+
+    def __init__(self, model=None, effort="medium", max_tokens=16000, client=None):
+        if client is None:
+            import openai
+
+            load_env()
+            client = openai.OpenAI(timeout=float(os.environ.get("OPENAI_TIMEOUT", 600)))
+        self.client = client
+        self.model = model or os.environ["OPENAI_MODEL"]
+        self.effort, self.max_tokens = effort, max_tokens
+
+    @staticmethod
+    def _input(messages):
+        items = []
+        for message in messages:
+            content = message["content"]
+            if message["role"] == "assistant":
+                items += content  # output items from an earlier reply
+            elif isinstance(content, str):
+                items.append({"role": "user", "content": content})
+            else:
+                items += [{"type": "function_call_output", "call_id": r["tool_use_id"],
+                           "output": r["content"]} for r in content]
+        return items
+
+    def complete(self, system, tools, messages):
+        response = self.client.responses.create(
+            model=self.model,
+            instructions=system,
+            input=self._input(messages),
+            tools=[{"type": "function", "name": t["name"], "description": t["description"],
+                    "parameters": t["input_schema"], "strict": False} for t in tools],
+            reasoning={"effort": self.effort},
+            include=["reasoning.encrypted_content"],
+            store=False,
+            max_output_tokens=self.max_tokens,
+        )
+        if response.status != "completed":
+            raise RuntimeError(f"model stopped early: {response.status}")
+        calls = []
+        for item in response.output:
+            if item.type != "function_call":
+                continue
+            try:
+                arguments = json.loads(item.arguments or "{}")
+            except json.JSONDecodeError:
+                raise RuntimeError(f"unreadable arguments for {item.name}") from None
+            calls.append(Call(item.call_id, item.name, arguments))
+        usage = {"input_tokens": response.usage.input_tokens,
+                 "output_tokens": response.usage.output_tokens}
+        content = [item.model_dump(exclude_none=True) for item in response.output]
+        return Reply(content=content, calls=calls, usage=usage, model=response.model)
 
 
 class ClaudeModel:
