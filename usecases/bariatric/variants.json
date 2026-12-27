@@ -1,0 +1,680 @@
+[
+ {
+  "id": "1061-bmi_low",
+  "base": "1061",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "with a BMI of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "BMI of 43",
+    "BMI of 33"
+   ],
+   [
+    "replace",
+    "weighs 267 pounds",
+    "weighs 204 pounds"
+   ]
+  ]
+ },
+ {
+  "id": "1061-no_comorbidity",
+  "base": "1061",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "She has a history of hypertension and shortness of breath.",
+    "Noncontributory."
+   ],
+   [
+    "replace",
+    "Motrin 800 mg daily, ",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1061-no_history",
+  "base": "1061",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "When she loses weight",
+    "with a 100-pound weight loss.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1062-bmi_low",
+  "base": "1062",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "with a BMI today of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "BMI today of 43",
+    "BMI today of 33"
+   ],
+   [
+    "replace",
+    "BMI of 43",
+    "BMI of 33"
+   ],
+   [
+    "replace",
+    "weighs 252 pounds",
+    "weighs 192 pounds"
+   ]
+  ]
+ },
+ {
+  "id": "1062-no_comorbidity",
+  "base": "1062",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "She gets short of breath",
+    "history of hemorrhoids.",
+    "She has a history of hemorrhoids."
+   ],
+   [
+    "cut",
+    "Include Colestid",
+    "for her back pain.",
+    "Include a multivitamin."
+   ]
+  ]
+ },
+ {
+  "id": "1062-no_history",
+  "base": "1062",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "When she loses weight",
+    "from one month previously.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1063-bmi_low",
+  "base": "1063",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "She is 5'7\" tall and weighs 211 pounds."
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "weighs 242 pounds",
+    "weighs 211 pounds"
+   ]
+  ]
+ },
+ {
+  "id": "1063-no_comorbidity",
+  "base": "1063",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "Her medical conditions driving",
+    "heavy snoring.",
+    "Noncontributory."
+   ],
+   [
+    "cut",
+    "She does not appear to have any significant residual",
+    "left arm weakness.",
+    ""
+   ],
+   [
+    "cut",
+    "As you know she takes",
+    "two times a day.",
+    "None reported."
+   ],
+   [
+    "cut",
+    "I suspect that",
+    "a good option.",
+    ""
+   ],
+   [
+    "replace",
+    " and varicose vein removal",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1063-history_added",
+  "base": "1063",
+  "changes": {
+   "C3": {
+    "status": "Met",
+    "quote": "She completed a 12-month physician-supervised weight loss program in 2007 and regained all of the weight."
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "She is now at her highest adult weight.",
+    "She is now at her highest adult weight.  She completed a 12-month physician-supervised weight loss program in 2007 and regained all of the weight."
+   ]
+  ]
+ },
+ {
+  "id": "1247-bmi_low",
+  "base": "1247",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "a body mass index of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "weight of 285.4 pounds",
+    "weight of 204 pounds"
+   ],
+   [
+    "replace",
+    "body mass index of 46",
+    "body mass index of 33"
+   ]
+  ]
+ },
+ {
+  "id": "1247-no_comorbidity",
+  "base": "1247",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "She has obesity-related comorbidities, which includes hypertension and hypercholesterolemia.",
+    ""
+   ],
+   [
+    "cut",
+    "Significant for hypertension, for which",
+    "on lovastatin for this.",
+    ""
+   ],
+   [
+    "cut",
+    "Norvasc 10 mg",
+    "lovastatin 10 mg p.o. at bedtime, ",
+    ""
+   ],
+   [
+    "replace",
+    "Significant for ankle swelling.",
+    ""
+   ],
+   [
+    "replace",
+    "She does complain of shortness of breath with exertion.",
+    ""
+   ],
+   [
+    "replace",
+    " as well as weightbearing joint pain",
+    ""
+   ],
+   [
+    "replace",
+    ", suffering from obesity-related comorbidities including hypertension and hypercholesterolemia,",
+    ""
+   ],
+   [
+    "replace",
+    " in the management of her obesity-related comorbidities",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1247-no_history",
+  "base": "1247",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    " and has tried multiple weight loss modalities",
+    "long-term sustainable weight loss.",
+    "."
+   ]
+  ]
+ },
+ {
+  "id": "1241-no_history",
+  "base": "1241",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "resistant to nonsurgical methods of weight loss ",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1243-bmi_low",
+  "base": "1243",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "with a BMI of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "BMI of 43.5",
+    "BMI of 33.4"
+   ],
+   [
+    "replace",
+    "BMI of 43,",
+    "BMI of 33,"
+   ],
+   [
+    "replace",
+    "weighs 216 pounds",
+    "weighs 166 pounds"
+   ],
+   [
+    "replace",
+    "She meets the National Institute of Health Criteria.",
+    ""
+   ],
+   [
+    "replace",
+    "stigmata for morbid obesity",
+    "stigmata for obesity"
+   ]
+  ]
+ },
+ {
+  "id": "1243-comorbidity_added",
+  "base": "1243",
+  "changes": {
+   "C2": {
+    "status": "Met",
+    "quote": "with type 2 diabetes mellitus"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "otherwise healthy",
+    "with type 2 diabetes mellitus"
+   ]
+  ]
+ },
+ {
+  "id": "1243-no_history",
+  "base": "1243",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "with unsuccessful nonsurgical methods of weight loss",
+    ""
+   ],
+   [
+    "replace",
+    "She meets the National Institute of Health Criteria.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1244-bmi_low",
+  "base": "1244",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "a body mass index of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "weight of 257.4 pounds",
+    "weight of 204 pounds"
+   ],
+   [
+    "replace",
+    "body mass index of 41",
+    "body mass index of 33"
+   ]
+  ]
+ },
+ {
+  "id": "1244-no_comorbidity",
+  "base": "1244",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "Significant for hypertension.",
+    "takes Crestor.",
+    ""
+   ],
+   [
+    "replace",
+    "Crestor 20 mg p.o. daily, hydrochlorothiazide 20 mg p.o. daily, ",
+    ""
+   ],
+   [
+    "replace",
+    " and ibuprofen two to three times a day",
+    ""
+   ],
+   [
+    "cut",
+    "She also complains about snoring",
+    "ankle swelling and heartburn.",
+    ""
+   ],
+   [
+    "replace",
+    "She has weight bearing joint pain as well as low back degenerating discs.",
+    ""
+   ],
+   [
+    "replace",
+    " with obesity related comorbidities",
+    ""
+   ],
+   [
+    "replace",
+    " in the management of her comorbidities",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1244-no_history",
+  "base": "1244",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "She has tried multiple weight loss modalities",
+    "long-term sustainable weight loss.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1064-bmi_low",
+  "base": "1064",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "He has a BMI of 33."
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "42 years old, 344 pounds",
+    "42 years old, 223 pounds"
+   ],
+   [
+    "replace",
+    "BMI of 51",
+    "BMI of 33"
+   ],
+   [
+    "replace",
+    "highest he was 358 pounds, at his lowest 260",
+    "highest he was 235 pounds, at his lowest 200"
+   ],
+   [
+    "replace",
+    "currently weighs 344 pounds",
+    "currently weighs 223 pounds"
+   ],
+   [
+    "cut",
+    "He is 184 pounds overweight.",
+    "down to 215.",
+    "He is 63 pounds overweight."
+   ]
+  ]
+ },
+ {
+  "id": "1064-no_comorbidity",
+  "base": "1064",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "He has difficulty climbing stairs",
+    "He has hemorrhoids.",
+    "He has hemorrhoids."
+   ],
+   [
+    "replace",
+    "Include Diovan, Crestor, and Tricor.",
+    "None."
+   ],
+   [
+    "replace",
+    "He also is positive for gout.",
+    ""
+   ],
+   [
+    "cut",
+    "He will need to go to Dr. XYZ as he previously",
+    "We will need another sleep study.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1064-no_history",
+  "base": "1064",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "When he loses weight",
+    "two years ago.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1067-bmi_low",
+  "base": "1067",
+  "changes": {
+   "C1": {
+    "status": "Not Met",
+    "quote": "and a BMI of 33"
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "312 pounds, 6 feet tall, and a BMI of 42",
+    "243 pounds, 6 feet tall, and a BMI of 33"
+   ],
+   [
+    "replace",
+    "highest 330 pounds",
+    "highest 250 pounds"
+   ],
+   [
+    "replace",
+    "currently weighs 312 pounds",
+    "currently weighs 243 pounds"
+   ],
+   [
+    "replace",
+    "He is 142 pounds overweight.",
+    "He is 73 pounds overweight."
+   ],
+   [
+    "cut",
+    "If he lost 60%",
+    "about 228.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1067-no_comorbidity",
+  "base": "1067",
+  "changes": {
+   "C2": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "replace",
+    "Most days he has back, knee, and ankle pain and makes walking upstairs quite difficult.",
+    ""
+   ],
+   [
+    "cut",
+    "He has muscle and joint pains",
+    "gastroesophageal reflux disease.",
+    ""
+   ],
+   [
+    "cut",
+    "He has difficulty climbing stairs",
+    "objects off the floor.",
+    ""
+   ],
+   [
+    "replace",
+    "He has difficulty walking two blocks or five flights of stairs.",
+    ""
+   ],
+   [
+    "replace",
+    "Difficulty with snoring.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "1067-no_history",
+  "base": "1067",
+  "changes": {
+   "C3": {
+    "status": "Uncertain",
+    "quote": ""
+   }
+  },
+  "edits": [
+   [
+    "cut",
+    "He had some initial success",
+    "medically supervised weight loss programs.",
+    ""
+   ],
+   [
+    "replace",
+    "He had a poor experience with the Greenwich program.",
+    ""
+   ],
+   [
+    "cut",
+    "He has been going to support groups",
+    "we are the appropriate program.",
+    ""
+   ]
+  ]
+ }
+]

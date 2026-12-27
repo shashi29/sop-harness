@@ -32,5 +32,5 @@ matter into code.
 ## Next
 1. Run the coverage check with a real model.
 2. Add the comparison run: the same SOP pasted into one prompt.
-3. Review the bariatric draft answers, then add altered versions of each note.
+3. Check the bariatric draft answers line by line.
 4. Add a second use case (CMS drug spending) without changing the core.

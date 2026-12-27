@@ -5,7 +5,8 @@ time and enforces the rules in code. See [docs/design.md](docs/design.md).
 
 **Status:** early. Tested offline with a scripted model only; there are no model
 results yet. `usecases/coverage_check` is an invented demo. `usecases/bariatric` uses a real
-Medicare policy and sample notes, with draft answers that no person has reviewed.
+Medicare policy and sample notes, with draft answers that no person has checked line by line, plus altered versions
+of the notes that remove or change the evidence.
 
 ## Run
 
