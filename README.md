@@ -1,5 +1,7 @@
 # sop-harness
 
+**Project page:** https://shashi29.github.io/sop-harness/
+
 Give it an SOP, tools and checks. It runs a model through the SOP one step at a
 time and enforces the rules in code. See [docs/design.md](docs/design.md).
 
