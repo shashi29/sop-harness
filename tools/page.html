@@ -49,7 +49,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:18px}
 <body>
 <main>
 <header>
-<span class="tag">Work in progress: no AI model results yet</span>
+<span class="tag">Work in progress: first results from one small model</span>
 <h1>An AI agent that has to follow the rules</h1>
 <p class="lead">Ask an AI to follow a procedure and it may skip a step or "quote" something that was never written.
 sop-harness runs the agent one step at a time and checks its work in code before it can move on.</p>
@@ -115,8 +115,8 @@ illness only leaves it <em>unknown</em> (Uncertain).</p>
 </div>
 <p>The rule is Medicare's national coverage policy for weight-loss surgery,
 <a href="https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=57">NCD 100.1</a>.
-The plan is to compare two setups on several models: the procedure pasted into one prompt, and the same procedure
-enforced by the harness. What gets measured: wrong approvals, correct "Uncertain" answers, skipped steps and cost.</p>
+Two setups are compared: the procedure pasted into one prompt, and the same procedure enforced by the harness.
+Both get the same model, notes, policy and instructions.</p>
 <details><summary>See all {{CASES}} cases and their expected answers</summary>
 <p class="soft">Drafts written with an AI assistant, not checked line by line. They are not model results.</p>
 <div class="row">{{BUTTONS}}</div>
@@ -127,12 +127,32 @@ enforced by the harness. What gets measured: wrong approvals, correct "Uncertain
 </tbody></table></div>
 </details>
 
+<h2 id="results">First results</h2>
+<p>Run on 27 December 2026 with one small model, OpenAI's gpt-6-luna, at medium reasoning effort. All {{CASES}} cases
+were run twice. <b>The harness did not make better decisions than a single prompt.</b> What it did better was quoting.</p>
+<div class="wrap"><table>
+<tr><th>Run 1 / run 2</th><th>Harness</th><th>Single prompt</th></tr>
+<tr><td>Wrong approvals, of 25 cases needing review</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Correct approvals, of 9</td><td>9 / 9</td><td>9 / 9</td></tr>
+<tr><td>Body-mass index judged as expected, of 34</td><td>34 / 34</td><td>34 / 34</td></tr>
+<tr><td>Related illness judged as expected, of 34</td><td>27 / 27</td><td>29 / 30</td></tr>
+<tr><td>Earlier treatment judged as expected, of 34</td><td>34 / 34</td><td>34 / 34</td></tr>
+<tr><td>Quotes in the final answer that are not in the note</td><td>0 / 0</td><td>4 / 1</td></tr>
+<tr><td>Input tokens, approximate</td><td>82,000 / 81,000</td><td>38,000 / 38,000</td></tr>
+</table></div>
+<p style="margin-top:12px">In the second run the harness rejected four submissions that contained quotes not found in the
+note, and the model then corrected them. The price was about twice the input tokens.</p>
+<p class="soft">Read with care: the expected answers are drafts. Most misses on "related illness" are cases where the model
+said Not Met and the draft says Uncertain, which is open to argument. The cases come from only {{ORIGINALS}} notes and are
+too easy to tell the two setups apart on decisions. Harder cases are the next step.</p>
+
 <h2>Where it stands</h2>
 <div class="wrap"><table>
 <tr><th>Done</th><th>Not done yet</th></tr>
-<tr><td>Harness with enforced steps, tool limits, approval and a log</td><td>Running real AI models</td></tr>
-<tr><td>Coverage-check procedure and code checks</td><td>Comparison with a single prompt</td></tr>
+<tr><td>Harness with enforced steps, tool limits, approval and a log</td><td>Harder test cases</td></tr>
+<tr><td>Coverage-check procedure and code checks</td><td>Larger and other companies' models</td></tr>
 <tr><td>Test cases and offline tests</td><td>Checking expected answers line by line</td></tr>
+<tr><td>Comparison with a single prompt, on one small model</td><td></td></tr>
 <tr><td></td><td>A second use case: questions on Medicare drug spending</td></tr>
 </table></div>
 <p class="soft" style="margin-top:12px">Limits: a quote can be real and still not support a decision. The test covers one policy and a

@@ -5,8 +5,8 @@
 Give it an SOP, tools and checks. It runs a model through the SOP one step at a
 time and enforces the rules in code. See [docs/design.md](docs/design.md).
 
-**Status:** early. Tested offline with a scripted model only; there are no model
-results yet. `usecases/coverage_check` is an invented demo. `usecases/bariatric` uses a real
+**Status:** early. First results, from one small model, are on the project page: the harness
+quoted more reliably than a single prompt but did not make better decisions. `usecases/coverage_check` is an invented demo. `usecases/bariatric` uses a real
 Medicare policy and sample notes, with draft answers that no person has checked line by line, plus altered versions
 of the notes that remove or change the evidence.
 
@@ -52,7 +52,8 @@ python -m usecases.bariatric.evaluate
 
 Answers are saved in `runs/eval/` and are not run again. Delete that folder
 after changing the SOP, the policy or the labels. The approval step is accepted
-automatically during evaluation. Results are not published yet.
+automatically during evaluation. First results are on the
+[project page](https://shashi29.github.io/sop-harness/#results).
 
 For an OpenAI model, `pip install openai`, put `OPENAI_API_KEY` in `.env` and run:
 
