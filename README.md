@@ -37,6 +37,23 @@ python -m sop_harness usecases/bariatric
 Notes are from [MTSamples](https://www.mtsamples.com) and are not stored here.
 Draft answers: [usecases/bariatric/REVIEW.md](usecases/bariatric/REVIEW.md).
 
+## Compare with a single prompt
+
+This runs the 34 bariatric cases through the harness and through one prompt, with
+the same model, notes, policy and instructions, and reports wrong approvals and
+accuracy for each criterion. It needs the notes and Claude access, and it costs
+money, so try two cases first:
+
+```
+pip install anthropic
+python -m usecases.bariatric.evaluate --limit 2
+python -m usecases.bariatric.evaluate
+```
+
+Answers are saved in `runs/eval/` and are not run again. Delete that folder
+after changing the SOP, the policy or the labels. The approval step is accepted
+automatically during evaluation. No results have been measured yet.
+
 ## A use case is a folder
 
 - `sop.toml`: the steps

@@ -15,6 +15,7 @@ class Reply:
     content: object  # appended to the history unchanged
     calls: list = field(default_factory=list)
     usage: dict = field(default_factory=dict)
+    model: str = ""  # the model that answered, which a fallback can change
 
 
 class ScriptedModel:
@@ -51,6 +52,9 @@ class ClaudeModel:
         self.model, self.effort, self.max_tokens = model, effort, max_tokens
 
     def complete(self, system, tools, messages):
+        extra = {}
+        if not self.model.startswith("claude-haiku"):  # Haiku has no server-side fallback
+            extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
         response = self.client.beta.messages.create(
             model=self.model,
             max_tokens=self.max_tokens,
@@ -58,8 +62,7 @@ class ClaudeModel:
             tools=tools,
             messages=messages,
             output_config={"effort": self.effort},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
+            **extra,
         )
         if response.stop_reason not in ("tool_use", "end_turn"):
             # A cut-off or refused turn may hold calls that must not run.
@@ -73,4 +76,4 @@ class ClaudeModel:
             "input_tokens": response.usage.input_tokens,
             "output_tokens": response.usage.output_tokens,
         }
-        return Reply(content=response.content, calls=calls, usage=usage)
+        return Reply(content=response.content, calls=calls, usage=usage, model=response.model)
