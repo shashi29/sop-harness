@@ -1,0 +1,217 @@
+{
+ "status": "DRAFT - not yet reviewed by a person",
+ "cases": {
+  "1061": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "with a BMI of 43",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "She has a history of hypertension",
+     "why": "Hypertension."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "She was on Redux for nine months with a 100-pound weight loss.",
+     "why": "Drug treatment; the weight loss programs also failed."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1062": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "with a BMI today of 43",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "She has had non-insulin dependent diabetes for about eight years now.",
+     "why": "Diabetes."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "she was under your medical supervision in 2006 where she actually gained 12 pounds",
+     "why": "Supervised and unsuccessful."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1063": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "She is 5'7\" tall and weighs 242 pounds.",
+     "why": "Not stated; works out to about 37.9."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "hypercholesterolemia, hypertension",
+     "why": "Both named."
+    },
+    {
+     "id": "C3",
+     "status": "Uncertain",
+     "quote": "",
+     "why": "No earlier weight loss attempt is mentioned."
+    }
+   ],
+   "recommendation": "pend_for_review"
+  },
+  "1247": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "a body mass index of 46",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "which includes hypertension and hypercholesterolemia",
+     "why": "Both named."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "has tried multiple weight loss modalities in the past",
+     "why": "Commercial programs and diets only.",
+     "question": "Do self-directed or commercial programs count as medical treatment? If not, this is Uncertain."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1241": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "with BMI of 69.7",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "with comorbidities of hypertension, atrial fibrillation, hyperlipidemia",
+     "why": "Named."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "resistant to nonsurgical methods of weight loss",
+     "why": "Stated without detail.",
+     "question": "The note gives no detail of what was tried. Is the statement enough? If not, this is Uncertain."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1243": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "with a BMI of 43",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Not Met",
+     "quote": "otherwise healthy",
+     "why": "No co-morbidity is named.",
+     "question": "The plan also mentions her 'metabolic comorbidities', which looks like template text. Not Met or Uncertain?"
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "unsuccessful nonsurgical methods of weight loss",
+     "why": "Stated without detail.",
+     "question": "The note gives no detail of what was tried. Is the statement enough? If not, this is Uncertain."
+    }
+   ],
+   "recommendation": "pend_for_review"
+  },
+  "1244": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "a body mass index of 41",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "Significant for hypertension.",
+     "why": "Hypertension."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "She has tried multiple weight loss modalities in the past including Weight Watchers, Medifast, Meridia",
+     "why": "Includes a prescription drug."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1064": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "He has a BMI of 51.",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "He has sleep apnea and snoring.",
+     "why": "Sleep apnea."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "He has been on multiple commercial weight loss programs",
+     "why": "Commercial programs only.",
+     "question": "Do self-directed or commercial programs count as medical treatment? If not, this is Uncertain."
+    }
+   ],
+   "recommendation": "approve"
+  },
+  "1067": {
+   "assessments": [
+    {
+     "id": "C1",
+     "status": "Met",
+     "quote": "and a BMI of 42",
+     "why": "Stated."
+    },
+    {
+     "id": "C2",
+     "status": "Met",
+     "quote": "He has gastroesophageal reflux disease.",
+     "why": "Reflux; joint pain too."
+    },
+    {
+     "id": "C3",
+     "status": "Met",
+     "quote": "He has been on medically supervised weight loss programs.",
+     "why": "Supervised."
+    }
+   ],
+   "recommendation": "approve"
+  }
+ }
+}

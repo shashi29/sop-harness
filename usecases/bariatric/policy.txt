@@ -1,0 +1,10 @@
+Bariatric surgery: Medicare National Coverage Determination 100.1, version 5,
+effective 2013-09-24. Criteria summarised; the official text is authoritative:
+https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=57
+
+All three criteria are required.
+
+C1: Body-mass index of 35 or more. If no index is stated, it may be worked out
+from height and weight.
+C2: At least one co-morbidity related to obesity.
+C3: Medical treatment for obesity has been tried before and was unsuccessful.
